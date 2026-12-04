@@ -51,37 +51,61 @@ class BaseIntegrator:
 class RectangleIntegrator(BaseIntegrator):
     """Обчислення інтеграла складеною формулою середніх прямокутників."""
 
-    order = None
+    order = 2
     method_name = "Формула прямокутників"
 
     def __init__(self, func, a, b):
-        pass
+        """Ініціалізує підінтегральну функцію та межі інтегрування від батьківського класу."""
+        super().__init__(func, a, b)
 
     def integrate(self, n):
-        pass
+        """Обчислює наближене значення інтеграла для n розбиттів за формулою середніх прямокутників."""
+        h = (self.b - self.a) / n
+        total = 0
+        for i in range(n):
+            total += self.func(self.a + i * h + h / 2)
+        return h * total
 
 
 class TrapezoidIntegrator(BaseIntegrator):
     """Обчислення інтеграла складеною формулою трапецій."""
 
-    order = None
+    order = 2
     method_name = "Формула трапецій"
 
     def __init__(self, func, a, b):
-        pass
+        """Ініціалізує підінтегральну функцію та межі інтегрування від батьківського класу."""
+        super().__init__(func, a, b)
 
     def integrate(self, n):
-        pass
+        """Обчислює наближене значення інтеграла для n розбиттів за формулою трапецій."""
+        h = (self.b - self.a) / n
+        total = 0
+        for i in range(1, n):
+            total += self.func(self.a + i * h)
+        return h * ((self.func(self.a) + self.func(self.b)) / 2 + total)
 
 
 class SimpsonIntegrator(BaseIntegrator):
     """Обчислення інтеграла складеною формулою Сімпсона."""
 
-    order = None
+    order = 4
     method_name = "Формула Сімпсона"
 
     def __init__(self, func, a, b):
-        pass
+        """Ініціалізує підінтегральну функцію та межі інтегрування від батьківського класу."""
+        super().__init__(func, a, b)
 
     def integrate(self, n):
-        pass
+        """Обчислює наближене значення інтеграла для n розбиттів за формулою Сімпсона."""
+        if n % 2 != 0:
+            raise ValueError("Кількість розбиттів n для формули Сімпсона має бути парною")
+        h = (self.b - self.a) / n
+        total_odd = 0
+        total_even = 0
+        for i in range(1, n):
+            if i % 2 != 0:
+                total_odd += self.func(self.a + i * h)
+            else:
+                total_even += self.func(self.a + i * h)
+        return h / 3 * (self.func(self.a) + self.func(self.b) + 4 * total_odd + 2 * total_even)
