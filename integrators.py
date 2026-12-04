@@ -20,8 +20,7 @@ class BaseIntegrator:
         a, b = params['a'], params['b']
         return cls(func, a, b)
 
-    @staticmethod
-    def validate_bounds(a, b):
+    def validate_bounds(self, a, b):
         """Перевіряє коректність меж інтегрування."""
         if a >= b:
             raise ValueError("Некоректні межі інтегрування")
